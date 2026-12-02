@@ -2,14 +2,14 @@
 
 65 years of Gambian indicators pulled from the World Bank. Cleaned, charted, and written up for anyone who wants a quick read on where the country has been since 1960.
 
-This is a personal project. I am a Statistics student at KNUST and wanted to apply pandas and matplotlib to data about my own country instead of another textbook dataset.
+This is a personal project. I am a Statistics student at KNUST and wanted to apply pandas and matplotlib to data about my own country rather than a textbook dataset.
 
 ## What's inside
 
 - 19 indicators across health, education, economy, and demographics
 - 13 figures
 - A short writeup of what the data shows
-- Findings and a few recommendations at the bottom
+- Observations and some open questions at the end
 
 ## How to run it
 
@@ -41,87 +41,99 @@ Or open `notebooks/gambia_analysis.ipynb` and run the cells top to bottom.
 
 ![Headline](figures/05_health_headline.png)
 
-## What the data says
+## What the data shows
+
+These are descriptive observations from World Bank series. They show what moved
+together over time; they do not show what caused what.
 
 ### Life expectancy almost doubled
 
-A baby born in 1960 could expect to live 35 years. Today, 66. The line is mostly steady upward with a small dip around the early 90s.
+A baby born in 1960 could expect to live about 35 years; today the figure is
+about 66. The rise is mostly steady, with a small dip in the early 1990s.
 
-The strongest correlation with life expectancy is infant mortality, with r close to -1 (-0.997). They mirror each other almost exactly. Save the babies and the country lives longer.
+Life expectancy and infant mortality are very closely correlated (r = -0.997).
+That is expected, since deaths in the first year weigh heavily on life
+expectancy at birth, so the correlation should not be read as a separate finding.
 
 ![Life expectancy](figures/01_life_expectancy.png)
 
-### Infant mortality fell from a tragedy to manageable
+### Infant mortality fell sharply
 
-157 babies per 1,000 dying before their first birthday in 1960. Today, 33. Sub-Saharan Africa overall sits around 50 and the world average is 27, so we are not at the global average yet but the trajectory is right.
+Infant deaths fell from 157 per 1,000 births in 1960 to 33 today. The
+Sub-Saharan African average is around 50 and the world average around 27.
 
 ![Infant mortality](figures/02_infant_mortality.png)
 
-### Maternal mortality is the unfinished work
+### Maternal mortality remains high
 
-We dropped from 1,454 per 100k in 1985 to 354 in 2023. That is a 76% reduction which is real progress. But 354 is still about 35 times the OECD average, which is around 10. This is the single biggest health gap that remains.
+Maternal deaths fell from 1,454 per 100,000 births in 1985 to 354 in 2023, a
+reduction of about 76%. The current level is still many times higher than in
+high-income countries.
 
 ![Maternal mortality](figures/03_maternal_mortality.png)
 
-### Schools went from rare to default
+### School enrolment rose steeply
 
-In 1971 fewer than 1 in 5 primary-age children were enrolled. Today the gross enrolment ratio is 100%. Secondary went from 7% to 107%. That is the single largest social investment of the post-independence era.
-
-What the chart cannot tell us is whether students are actually learning. Gross enrolment is a head count, not a results count. The adult literacy series only has 4 data points in 65 years which is itself a finding.
+In 1971 fewer than one in five primary-age children were enrolled; the gross
+primary enrolment ratio is now about 100%, and secondary enrolment rose from 7%
+to 107%. Gross enrolment counts pupils, not learning, and the adult literacy
+series has only four data points in 65 years, so learning outcomes cannot be
+assessed from this data.
 
 ![School enrolment](figures/07_school_enrolment.png)
 
-### Vaccinations are good, slipping a bit
+### Immunisation is high but has slipped
 
-Measles immunization moved from 69% in 1980 to a peak above 90% in the 2000s, then drifted back to 83% in 2024. Below 90% is where measles outbreaks become possible.
+Measles immunisation rose from 69% in 1980 to above 90% in the 2000s, then fell
+back to 83% in 2024.
 
 ![Immunization](figures/06_immunization.png)
 
-### Richer in dollars but inflation eats most of it
+### Income grew, with frequent shocks
 
-GDP per capita went from $94 in 1966 to $871 in 2024 in current US dollars, almost 9x larger nominally. In PPP terms (what the money buys) per capita income roughly doubled since 1990.
-
-But inflation in 2024 was 11.6%. Six episodes of inflation above 15% since 1980. Two episodes of negative GDP growth in that span. The economy grew but with sharp shocks every decade or so.
+GDP per capita rose from $94 in 1966 to $871 in 2024 in current US dollars. In
+purchasing-power terms, income per person has roughly doubled since 1990.
+Inflation was 11.6% in 2024, there have been six episodes above 15% since 1980,
+and two years of negative growth.
 
 ![GDP per capita](figures/08_gdp_per_capita.png)
+
 ![Macro volatility](figures/09_macro_volatility.png)
 
-### The diaspora is now a sector
+### Remittances became large
 
-Remittances received grew from a rounding error in 1978 to $529 million in 2024, roughly 22% of GDP. Gambians abroad are the country's biggest non-government source of foreign currency.
+Remittances received grew from very little in 1978 to $529 million in 2024,
+about 22% of GDP.
 
 ![Remittances](figures/10_remittances.png)
 
-### Urbanization is the underrated megatrend
+### The population urbanised quickly
 
-In 1960 about 91% of Gambians lived in villages. Today only 36% do. A 64% urban majority in 65 years is one of the fastest urbanization rates in West Africa.
+About 91% of Gambians lived in rural areas in 1960; today about 36% do.
 
 ![Population & urbanisation](figures/11_population_urban.png)
 
 ### Indicators move together
 
-The correlation matrix shows what most people guess. Health, school enrolment, urbanization and GDP per capita all rise in step. Inflation and growth volatility move on their own clock.
+Health, school enrolment, urbanisation and GDP per capita all rise together over
+the period, while inflation and growth volatility move separately. Series that
+trend over time tend to correlate with each other, so this matrix is a summary,
+not evidence of links between them.
 
 ![Correlation matrix](figures/12_correlation.png)
+
 ![Decade averages](figures/13_decade_averages.png)
 
-## Findings
+## Questions this raises
 
-1. The biggest single driver of longer life in The Gambia is fewer babies dying. Almost everything else follows from that.
-2. Maternal mortality is still 35x the OECD average. It is the next big public-health goal.
-3. Schools are full but we don't have enough learning-outcome data to know how well it is going.
-4. The economy grew nearly 10x but inflation eats most of it.
-5. The diaspora is the second-largest sector of the economy.
-6. We urbanized faster than almost any other indicator improved.
+- How much of the fall in infant mortality came from specific programmes, such
+  as immunisation, and how much from broader change?
+- What explains the recent slip in measles immunisation coverage?
+- How well are students learning, given that enrolment is now near universal?
+- How large is the effect of remittance costs on the amount families receive?
 
-## Recommendations
-
-- **Ministry of Health:** treat maternal mortality as the headline number, public dashboards, year-on-year targets.
-- **Ministry of Basic and Secondary Education:** standardized learning-outcome assessments at grades 3, 6, 9, published annually.
-- **Gambia Bureau of Statistics:** an adult-literacy survey at least every 3 years.
-- **Central Bank:** anchor inflation expectations.
-- **Diaspora ministry:** push remittance fees down. A 1pp drop is roughly $5M a year going to families instead of intermediaries.
-- **Urban planners:** build for the 64%, not the 36%.
+Answering any of these would need data and methods beyond this descriptive
+exercise.
 
 ## Source
 
